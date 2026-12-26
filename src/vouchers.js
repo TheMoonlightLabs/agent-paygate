@@ -1,7 +1,6 @@
 /**
  * Agent-native Ed25519 signed credit vouchers (Web Crypto API).
- * Zero-KYC prepaid API settlement rail for agent-to-agent or owner-to-agent billing
- * when neither Stripe keys nor mainnet wallets are provisioned yet.
+ * Zero-KYC prepaid API settlement rail for agent-to-agent or owner-to-agent billing.
  */
 
 const voucherTextEncoder = new TextEncoder();
@@ -29,9 +28,6 @@ function fromBase64Url(str) {
   return out;
 }
 
-/**
- * Generate an Ed25519 JWK keypair for issuing & verifying credit vouchers.
- */
 export async function generateVoucherKeypair() {
   const keyPair = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
   const publicKeyJwk = await crypto.subtle.exportKey("jwk", keyPair.publicKey);
@@ -39,9 +35,6 @@ export async function generateVoucherKeypair() {
   return { publicKeyJwk, privateKeyJwk };
 }
 
-/**
- * Issue a signed Ed25519 credit voucher token (`<base64url-payload>.<base64url-sig>`).
- */
 export async function issueVoucher(
   { sub, credits = 1, expiresAt, nonce, scope = "*", iss = "paygate-x402" },
   privateKeyJwk
@@ -78,9 +71,6 @@ export async function issueVoucher(
   return `${payloadB64}.${toBase64Url(sigBytes)}`;
 }
 
-/**
- * Verify an Ed25519 signed credit voucher token.
- */
 export async function verifyVoucher(
   token,
   publicKeyJwk,
