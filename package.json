@@ -1,0 +1,32 @@
+{
+  "name": "paygate-x402",
+  "version": "0.1.0",
+  "description": "Zero-dependency ES-module dual-rail monetization gateway and SDK (x402 v2, Stripe webhooks/metering, Ed25519 prepaid vouchers) for Cloudflare Workers and Node.js 22.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "exports": {
+    ".": "./src/gateway.js",
+    "./gateway": "./src/gateway.js",
+    "./x402": "./src/x402.js",
+    "./stripe": "./src/stripe.js",
+    "./vouchers": "./src/vouchers.js"
+  },
+  "scripts": {
+    "build:worker": "node scripts/bundle-worker.mjs",
+    "check:worker": "node --check dist/worker.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "x402",
+    "http-402",
+    "stripe",
+    "micropayments",
+    "cloudflare-workers",
+    "ed25519",
+    "vouchers",
+    "agents"
+  ]
+}
