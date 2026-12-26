@@ -8,9 +8,6 @@ const stripeTextEncoder = new TextEncoder();
 export const STRIPE_API_BASE = "https://api.stripe.com/v1";
 export const DEFAULT_WEBHOOK_TOLERANCE_SEC = 300;
 
-/**
- * Constant-time comparison of two equal-length hex/ASCII strings.
- */
 function timingSafeEqualStr(a, b) {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) {
     return false;
@@ -30,9 +27,6 @@ function bytesToHex(bytes) {
   return out;
 }
 
-/**
- * Compute HMAC-SHA256 hex digest using Web Crypto API.
- */
 export async function computeHmacSha256Hex(secret, message) {
   const key = await crypto.subtle.importKey(
     "raw",
@@ -45,9 +39,6 @@ export async function computeHmacSha256Hex(secret, message) {
   return bytesToHex(new Uint8Array(sig));
 }
 
-/**
- * Parse a Stripe-Signature header (`t=123456,v1=abc...,v1=def...`).
- */
 export function parseStripeSignatureHeader(sigHeader) {
   if (!sigHeader || typeof sigHeader !== "string") {
     return { ok: false, error: "Missing Stripe-Signature header" };
@@ -74,15 +65,6 @@ export function parseStripeSignatureHeader(sigHeader) {
   return { ok: true, timestamp, v1Signatures };
 }
 
-/**
- * Verify a Stripe webhook signature with replay-window protection.
- *
- * @param {string} rawBody - Exact raw HTTP request body string
- * @param {string} sigHeader - Value of `Stripe-Signature` header
- * @param {string} webhookSecret - Owner's `whsec_...` secret
- * @param {number} [toleranceSec=300] - Max allowed clock skew / replay window
- * @param {number} [nowSec] - Optional current unix timestamp in seconds (for testing)
- */
 export async function verifyStripeWebhookSignature(
   rawBody,
   sigHeader,
@@ -140,9 +122,6 @@ function encodeFormBody(obj, prefix = "") {
   return pairs.filter(Boolean).join("&");
 }
 
-/**
- * Create a Stripe Checkout Session (owner-ready: requires STRIPE_SECRET_KEY).
- */
 export async function createStripeCheckoutSession(params, secretKey, fetchImpl = fetch) {
   if (!secretKey || typeof secretKey !== "string") {
     return {
@@ -181,9 +160,6 @@ export async function createStripeCheckoutSession(params, secretKey, fetchImpl =
   return { ok: true, status: res.status, session: data };
 }
 
-/**
- * Report a usage-based billing meter event to Stripe (`POST /v1/billing/meter_events`).
- */
 export async function reportStripeMeterEvent(
   { eventName, stripeCustomerId, value = 1, identifier },
   secretKey,
