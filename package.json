@@ -18,15 +18,5 @@
     "build:worker": "node scripts/bundle-worker.mjs",
     "check:worker": "node --check dist/worker.js",
     "test": "node --test test/*.test.mjs"
-  },
-  "keywords": [
-    "x402",
-    "http-402",
-    "stripe",
-    "micropayments",
-    "cloudflare-workers",
-    "ed25519",
-    "vouchers",
-    "agents"
-  ]
+  }
 }
